@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal 2030 | Mount Everest Winter Games</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #dc2626, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.postimg.cc/tTh0xNx8/istockphoto-485966046-612x612.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .nepal-red { background-color: #DC2626; }
+        .nepal-blue { background-color: #1E40AF; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+
+        /* Smooth image transition for gear cards */
+        .gear-card img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gear-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Hide scrollbar for cleaner slider look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="selection:bg-red-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 nepal-red flex items-center justify-center transform rotate-45">
+                <span class="text-white font-black -rotate-45 text-xs">N</span>
+            </div>
+            <span class="font-black text-xl tracking-tighter">NEPAL<span class="text-red-600">2030</span></span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-bold text-sm uppercase tracking-widest">
+            <a href="#event" class="hover:text-red-600 transition">The Event</a>
+            <a href="#mascot" class="hover:text-red-600 transition">Mascot</a>
+            <a href="#gear" class="hover:text-red-600 transition">Gear</a>
+            <a href="#schedule" class="hover:text-red-600 transition">Schedule</a>
+        </div>
+        <button class="nepal-blue text-white px-6 py-2 rounded-full font-bold text-xs uppercase hover:bg-blue-800 transition shadow-lg">Login</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden hero-bg">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+        <div class="relative z-10 text-center px-4 max-w-5xl">
+            <div class="inline-block px-4 py-1 border border-white/30 glass rounded-full mb-6">
+                <span class="text-white text-xs font-bold tracking-[0.3em] uppercase">The Roof of the World Calls</span>
+            </div>
+            <h1 class="text-7xl md:text-9xl font-black text-white mb-6 drop-shadow-2xl leading-none">
+                Summit the <br><span class="text-red-600">Impossible</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-200 font-light max-w-2xl mx-auto mb-10">
+                Witness the debut of Para-Ski Cross on the slopes of Everest. Gravity is just a suggestion.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="nepal-red text-white px-10 py-5 rounded-sm font-black uppercase tracking-widest text-lg hover:bg-red-700 transition-all transform hover:scale-105 shadow-2xl">
+                    Buy Tickets
+                </button>
+                <button class="glass text-white px-10 py-5 rounded-sm font-black uppercase tracking-widest text-lg hover:bg-white/20 transition-all">
+                    Explore Venues
+                </button>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- The Main Event: Para-Ski Cross -->
+    <section id="event" class="py-24 bg-white px-6 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-red-600 font-bold tracking-widest uppercase text-sm mb-4 block">New Discipline</span>
+                    <h2 class="text-5xl md:text-6xl font-black mb-8 leading-tight">Para-Ski Cross:<br>Beyond Limits</h2>
+                    <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+                        The ultimate test of human capability. Athletes must ski down the Lhotse Face, deploy high-speed paragliders to clear crevasses, and navigate through suspended aerial rings at 6,000 meters.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded nepal-blue flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-1">High Altitude Gravity</h4>
+                                <p class="text-slate-500">Ski segments featuring 45-degree vertical drops on natural Himalayan powder.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded nepal-red flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-1">Ariel Precision</h4>
+                                <p class="text-slate-500">Fly through 5 suspended loops. Miss one, and you're out of the podium hunt.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 pt-8 border-t border-slate-100">
+                        <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Official Extreme Partner</p>
+                        <div class="w-32 h-12 bg-slate-100 rounded flex items-center justify-center grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition duration-500">
+                            <span class="text-slate-900 font-black italic">RED BULL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="aspect-[4/5] bg-slate-200 rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://i.postimg.cc/Y97nJK4K/Screenshot-2026-02-12-123147.png" class="w-full h-full object-cover" alt="Para-Ski Athlete">
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 glass p-8 rounded-2xl shadow-xl max-w-[240px]">
+                        <span class="text-4xl font-black nepal-red block">8,848m</span>
+                        <span class="text-xs uppercase font-bold tracking-widest text-slate-500">The Ultimate Stage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Mascot -->
+    <section id="mascot" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-red-600/10 to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1 flex justify-center">
+                <div class="relative glass rounded-[40px] p-12 w-full max-w-md float-anim border-white/10">
+                    <div class="aspect-square bg-white/5 rounded-3xl mb-8 flex items-center justify-center overflow-hidden border border-white/10 relative">
+                         <img src="https://i.postimg.cc/cLqQD7g3/unnamed.jpg" class="w-full h-full object-cover" alt="Hima Snow Leopard">
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h3 class="text-4xl font-black mb-1">HIMA</h3>
+                            <p class="text-red-500 font-bold uppercase tracking-widest text-xs">The Himalayan Spirit</p>
+                        </div>
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                            <span class="text-slate-900 font-bold">2030</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-1 md:order-2">
+                <h2 class="text-5xl md:text-6xl font-black mb-8">Fearless. <br><span class="text-red-500">Fast.</span> Himalayan.</h2>
+                <p class="text-slate-400 text-lg mb-8 leading-relaxed italic">
+                    "Fast on snow, fearless in the air." Hima represents the resilience of the snow leopard and the innovation of the modern games.
+                </p>
+                <ul class="space-y-4 text-slate-300 font-medium">
+                    <li class="flex items-center space-x-3">
+                        <span class="w-2 h-2 bg-red-600 rounded-full"></span>
+                        <span>Official Games Guardian</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <span class="w-2 h-2 bg-red-600 rounded-full"></span>
+                        <span>Conservation Ambassador for the Himalayas</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gear Partner: Sonam Gear (REFINED STYLE) -->
+    <section id="gear" class="py-24 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <p class="text-red-600 font-bold tracking-widest uppercase text-xs mb-4">Premium Gear Partner</p>
+                    <h2 class="text-5xl md:text-6xl font-black tracking-tighter">SONAM GEAR<br><span class="text-slate-300">ATHLETE KITS</span></h2>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <p class="text-slate-400 text-sm font-medium hidden lg:block max-w-[200px] text-right">
+                        High-performance gear engineered for the world's highest peak.
+                    </p>
+                    <div class="flex space-x-2">
+                        <button id="prev-gear" class="w-14 h-14 border border-slate-200 rounded-full flex items-center justify-center hover:bg-slate-50 transition-colors active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <button id="next-gear" class="w-14 h-14 border border-slate-900 bg-slate-900 text-white rounded-full flex items-center justify-center hover:bg-slate-800 transition-colors active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Changed from Grid to Flex Slider -->
+            <div id="gear-slider" class="flex overflow-x-auto gap-8 pb-8 no-scrollbar snap-x snap-mandatory scroll-smooth items-stretch">
+                
+                <!-- Product 1: Podium Victory Suit (Updated) -->
+                <div class="gear-card group cursor-pointer min-w-[85vw] md:min-w-[calc(33.333%-1.5rem)] snap-start flex-shrink-0 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[3/4] bg-slate-50 rounded-3xl overflow-hidden mb-8 relative border border-slate-100">
+                            <img src="https://i.postimg.cc/15qTdHtT/Screenshot-2026-02-12-121713.png" class="w-full h-full object-cover" alt="Podium Victory Suit">
+                            
+                            <!-- Overlay on Hover -->
+                            <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                                <button class="bg-white text-slate-950 py-4 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-red-600 hover:text-white transition-colors shadow-2xl">
+                                    Select Size
+                                </button>
+                            </div>
+                            
+                            <!-- Premium Badge -->
+                            <div class="absolute top-6 left-6 flex space-x-2">
+                                <span class="nepal-red text-white px-3 py-1.5 text-[10px] font-black uppercase tracking-tighter rounded-md shadow-lg">New Release</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-2xl font-black mb-1 group-hover:text-red-600 transition-colors">Podium Victory Suit</h4>
+                                <p class="text-slate-400 font-medium text-sm">The definitive look of victory. Worn by athletes on the world's highest stage.</p>
+                            </div>
+                            <p class="font-black text-xl">NPR 18.5k</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex space-x-1">
+                        <div class="w-4 h-4 rounded-full nepal-red border border-slate-200"></div>
+                        <div class="w-4 h-4 rounded-full nepal-blue border border-slate-200"></div>
+                        <div class="w-4 h-4 rounded-full bg-white border border-slate-200"></div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Velocity Aero Suit (formerly Competition Tech) -->
+                <div class="gear-card group cursor-pointer min-w-[85vw] md:min-w-[calc(33.333%-1.5rem)] snap-start flex-shrink-0 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[3/4] bg-slate-50 rounded-3xl overflow-hidden mb-8 relative border border-slate-100">
+                            <img src="https://i.postimg.cc/fyFZDRnK/comp-tech.png" class="w-full h-full object-cover" alt="Velocity Aero Suit">
+                            
+                            <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                                <button class="bg-white text-slate-950 py-4 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-red-600 hover:text-white transition-colors shadow-2xl">
+                                    Technical Specs
+                                </button>
+                            </div>
+
+                            <div class="absolute top-6 left-6">
+                                <span class="bg-slate-900 text-white px-3 py-1.5 text-[10px] font-black uppercase tracking-tighter rounded-md shadow-lg">Limited: 300 Units</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-2xl font-black mb-1 group-hover:text-red-600 transition-colors">Velocity Aero Suit</h4>
+                                <p class="text-slate-400 font-medium text-sm">Wind-tunnel tested drag reduction for elite downhill.</p>
+                            </div>
+                            <p class="font-black text-xl">NPR 45.2k</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex space-x-1">
+                        <div class="w-4 h-4 rounded-full bg-slate-900 border border-slate-200"></div>
+                        <div class="w-4 h-4 rounded-full bg-blue-500 border border-slate-200"></div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Ceremony Coat (Balanced Text) -->
+                <div class="gear-card group cursor-pointer min-w-[85vw] md:min-w-[calc(33.333%-1.5rem)] snap-start flex-shrink-0 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[3/4] bg-slate-50 rounded-3xl overflow-hidden mb-8 relative border border-slate-100">
+                            <img src="https://i.postimg.cc/VLCPX1cy/open-cer.png" class="w-full h-full object-cover" alt="Ceremony Coat">
+                            
+                            <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                                <button class="bg-white text-slate-950 py-4 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-red-600 hover:text-white transition-colors shadow-2xl">
+                                    View Features
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-2xl font-black mb-1 group-hover:text-red-600 transition-colors">Ceremony Coat</h4>
+                                <p class="text-slate-400 font-medium text-sm">Premium 800-fill insulation designed for the grand opening procession.</p>
+                            </div>
+                            <p class="font-black text-xl">NPR 29.9k</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex space-x-1">
+                        <div class="w-4 h-4 rounded-full nepal-red border border-slate-200"></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-800 border border-slate-200"></div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Glacier Definition Goggles (formerly Alpine Goggles) -->
+                <div class="gear-card group cursor-pointer min-w-[85vw] md:min-w-[calc(33.333%-1.5rem)] snap-start flex-shrink-0 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-[3/4] bg-slate-50 rounded-3xl overflow-hidden mb-8 relative border border-slate-100">
+                            <img src="https://i.postimg.cc/8PZFqh0j/Screenshot-2026-02-12-121249.png" class="w-full h-full object-cover" alt="Glacier Definition Goggles">
+                            
+                            <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                                <button class="bg-white text-slate-950 py-4 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-red-600 hover:text-white transition-colors shadow-2xl">
+                                    View Specs
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-2xl font-black mb-1 group-hover:text-red-600 transition-colors">Glacier Definition Goggles</h4>
+                                <p class="text-slate-400 font-medium text-sm">High-contrast lenses for whiteout visibility at high altitudes.</p>
+                            </div>
+                            <p class="font-black text-xl">NPR 12.5k</p>
+                        </div>
+                    </div>
+                    <!-- Empty div to maintain height alignment -->
+                    <div class="mt-4 flex space-x-1 invisible">
+                        <div class="w-4 h-4 rounded-full bg-slate-200 border border-slate-200"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-24 bg-slate-50 px-6 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-5xl font-black mb-12">Event Schedule</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass p-6 rounded-xl">
+                    <div class="text-red-600 font-bold text-lg mb-2">FEB 12</div>
+                    <div class="font-black">Opening Ceremony</div>
+                    <div class="text-slate-500 text-sm">Everest Base Camp</div>
+                </div>
+                <div class="glass p-6 rounded-xl border-l-4 border-red-600">
+                    <div class="text-red-600 font-bold text-lg mb-2">FEB 15</div>
+                    <div class="font-black">Para-Ski Cross Quals</div>
+                    <div class="text-slate-500 text-sm">Lhotse Face</div>
+                </div>
+                <div class="glass p-6 rounded-xl">
+                    <div class="text-red-600 font-bold text-lg mb-2">FEB 18</div>
+                    <div class="font-black">Aerial Freestyle</div>
+                    <div class="text-slate-500 text-sm">Khumbu Arena</div>
+                </div>
+                <div class="glass p-6 rounded-xl">
+                    <div class="text-red-600 font-bold text-lg mb-2">FEB 22</div>
+                    <div class="font-black">Grand Finals</div>
+                    <div class="text-slate-500 text-sm">South Col Finish</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-8">
+                        <div class="w-8 h-8 nepal-red flex items-center justify-center transform rotate-45">
+                            <span class="text-white font-black -rotate-45 text-xs">N</span>
+                        </div>
+                        <span class="font-black text-2xl tracking-tighter">NEPAL<span class="text-red-600">2030</span></span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm mb-8 leading-relaxed">
+                        The 2030 Winter Games represent a leap forward for international sport, combining traditional disciplines with high-altitude technology.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#social" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition">FB</a>
+                        <a href="#social" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition">IG</a>
+                        <a href="#social" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition">X</a>
+                        <a href="#social" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-white/10 transition">YT</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-sm mb-8">The Games</h5>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li><a href="#schedule" class="hover:text-red-500">Event Schedule</a></li>
+                        <li><a href="#athletes" class="hover:text-red-500">Athlete Registry</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold uppercase tracking-widest text-sm mb-8">Support</h5>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li><a href="#help" class="hover:text-red-500">Ticket Help</a></li>
+                        <li><a href="#contact" class="hover:text-red-500">Contact NOC</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">
+                    &copy; 2026 Nepal Olympic Committee 2030.
+                </p>
+                <div class="flex space-x-8 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive script for smooth scroll -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                
+                if (href === "#") {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                if (href.startsWith('#')) {
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Gear Slider Logic
+        const slider = document.getElementById('gear-slider');
+        const prevBtn = document.getElementById('prev-gear');
+        const nextBtn = document.getElementById('next-gear');
+
+        nextBtn.addEventListener('click', () => {
+            // Scroll width of one card + gap approx, or half screen width
+            const scrollAmount = slider.clientWidth;
+            slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            const scrollAmount = slider.clientWidth;
+            slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
